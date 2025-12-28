@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Arithmancer's Calculator</title>
+    <title>The Arithmancer's Challenge</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
@@ -12,14 +12,75 @@
 <body>
     <div class="magical-bg"></div>
 
+    <!-- Tutorial Overlay -->
+    <div class="overlay tutorial-overlay" id="tutorialOverlay">
+        <div class="overlay-content tutorial-content">
+            <div class="wax-seal"></div>
+            <h2 class="overlay-title">The Arithmancer's Challenge</h2>
+            <div class="tutorial-text">
+                <p>Welcome, young witch or wizard!</p>
+                <p>Your task is to enter the magical calculations shown above the display before time runs out.</p>
+                <p>But beware - the enchanted buttons will shuffle every 5 seconds!</p>
+                <p>Complete all <strong>10 levels</strong> to prove your mastery of Arithmancy.</p>
+            </div>
+            <button class="magic-btn" id="startGameBtn">Begin Challenge</button>
+        </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div class="overlay victory-overlay hidden" id="victoryOverlay">
+        <div class="overlay-content victory-content">
+            <div class="stars-container">
+                <span class="star">&#9733;</span>
+                <span class="star">&#9733;</span>
+                <span class="star">&#9733;</span>
+            </div>
+            <h2 class="overlay-title victory-title">Outstanding!</h2>
+            <p class="victory-subtitle">You've Mastered Arithmancy!</p>
+            <div class="victory-stats">
+                <p>Total Time: <span id="totalTime">0</span> seconds</p>
+            </div>
+            <button class="magic-btn" id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay gameover-overlay hidden" id="gameoverOverlay">
+        <div class="overlay-content gameover-content">
+            <h2 class="overlay-title gameover-title">Time's Up!</h2>
+            <p class="gameover-subtitle">The hourglass has run dry...</p>
+            <div class="gameover-stats">
+                <p>You reached Level <span id="levelReached">1</span></p>
+            </div>
+            <button class="magic-btn" id="tryAgainBtn">Try Again</button>
+        </div>
+    </div>
+
     <div class="calculator-frame">
         <div class="frame-corner top-left"></div>
         <div class="frame-corner top-right"></div>
         <div class="frame-corner bottom-left"></div>
         <div class="frame-corner bottom-right"></div>
 
-        <h1 class="title">The Arithmancer's Calculator</h1>
-        <p class="subtitle">~ Enchanted for Maximum Confusion ~</p>
+        <h1 class="title">The Arithmancer's Challenge</h1>
+
+        <!-- Challenge Section -->
+        <div class="challenge-section" id="challengeSection">
+            <div class="level-indicator">
+                Level <span id="currentLevel">1</span> of 10
+            </div>
+            <div class="challenge-prompt" id="challengePrompt">
+                Enter: <span id="challengeText">3 + 5</span>
+            </div>
+            <div class="timer-container">
+                <div class="timer-hourglass" id="timerHourglass">
+                    <div class="hourglass-top"></div>
+                    <div class="hourglass-bottom"></div>
+                    <div class="sand" id="sand"></div>
+                </div>
+                <span class="timer-text" id="timerText">20</span>
+            </div>
+        </div>
 
         <div class="display-frame">
             <div class="display" id="display">0</div>
@@ -37,10 +98,10 @@
             <button class="calc-btn number" onclick="appendToDisplay('1')">1</button>
             <button class="calc-btn number" onclick="appendToDisplay('2')">2</button>
             <button class="calc-btn number" onclick="appendToDisplay('3')">3</button>
-            <button class="calc-btn operator" onclick="appendToDisplay('-')">−</button>
+            <button class="calc-btn operator" onclick="appendToDisplay('-')">-</button>
             <button class="calc-btn number" onclick="appendToDisplay('0')">0</button>
             <button class="calc-btn number" onclick="appendToDisplay('.')">.</button>
-            <button class="calc-btn equals" onclick="calculate()">=</button>
+            <button class="calc-btn equals" onclick="submitAnswer()">=</button>
             <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
             <button class="calc-btn clear" onclick="clearDisplay()">C</button>
         </div>
